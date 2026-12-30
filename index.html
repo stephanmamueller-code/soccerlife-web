@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SoccerLife: Fußball live für Android</title>
+<meta name="description" content="Android-App für Bundesliga, 2. Bundesliga, 3. Liga, DFB-Pokal und Europapokal: Live-Stände, Ticker, Aufstellungen, Live-Tabellen, Torton und Widgets.">
+<meta name="claude:search" content="Vorstellungsseite der Android-App SoccerLife mit Screenshots und Funktionen: Live-Spielstände, Ticker, Aufstellungen, Live-Tabellen, Favoriten mit Torton, Widgets, Vereinsseiten und Tablet-Ansicht. Landingpage in Rasengrün, Hellgrün und Gelb.">
+<meta name="theme-color" content="#0B1F12">
+<link rel="canonical" href="https://stephanmamueller-code.github.io/soccerlife/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="SoccerLife">
+<meta property="og:description" content="Dein Verein, live in App und Widget: Spielstände, Ticker, Aufstellungen, Tabellen und Torton.">
+<meta property="og:url" content="https://stephanmamueller-code.github.io/soccerlife/">
+<meta property="og:image" content="https://stephanmamueller-code.github.io/soccerlife/vorschau.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="bilder/symbol.png">
+<link rel="apple-touch-icon" href="bilder/symbol.png">
+<style>
+@font-face{font-family:Inter;font-weight:400;font-display:swap;src:url(schrift/inter-400.woff2)}
+@font-face{font-family:Inter;font-weight:700;font-display:swap;src:url(schrift/inter-700.woff2)}
+@font-face{font-family:Inter;font-weight:800;font-display:swap;src:url(schrift/inter-800.woff2)}
+@font-face{font-family:Kaushan;font-display:swap;src:url(schrift/kaushan.woff2)}
+:root{color-scheme:light;--deep:#08160D;--dark:#0B1F12;--turf:#1C4A2A;--lime:#7DC242;--gold:#F5C518;--mist:#EDF4E8;--ink:#0B1F12;--soft:#486050}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}
+h1,h2{font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,60px)}
+h2{font-size:clamp(28px,3.8vw,44px)}
+a{color:inherit}
+a:focus-visible,.strip:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.band{padding-block:clamp(56px,8vw,112px);padding-inline:max(5vw,18px)}
+.in{max-width:1160px;margin:auto}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:36em;margin-top:18px}
+.two{display:grid;gap:clamp(36px,6vw,88px);align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.phone{width:min(100%,290px);padding:8px;border-radius:38px;background:#030a05;box-shadow:0 0 0 1.5px #3d5a45,0 26px 50px -18px rgba(3,14,7,.6)}
+.phone img{border-radius:30px;width:100%}
+.w{filter:drop-shadow(0 14px 18px rgba(3,14,7,.35))}
+.pts{list-style:none;padding:0;margin-top:28px;display:grid;gap:16px}
+.pts li{padding-left:26px;position:relative}
+.pts li::before{content:"";position:absolute;left:0;top:.42em;width:7px;height:.85em;background:var(--lime);transform:skewX(-14deg)}
+.pts b{display:block}
+.duo{display:flex;gap:22px;justify-content:center;align-items:flex-start}
+.duo .phone:last-child{margin-top:52px}
+figcaption{margin-top:14px;font-weight:700;font-size:16px;line-height:1.4}
+figcaption span{display:block;font-weight:400;font-size:15px}
+
+.hero{background:var(--dark);color:#fff;position:relative;overflow:hidden;padding-block:22px 0}
+.hero .bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,20,11,.9) 0,rgba(6,20,11,.68) 42%,rgba(6,20,11,.05)),url(bilder/stadion.webp) 50% 12%/cover}
+.hero::before,.hero::after{content:"";position:absolute;top:-5%;height:110%;transform:skewX(-14deg);z-index:1}
+.hero::before{left:72%;width:80%;background:var(--lime)}
+.hero::after{left:calc(72% - 34px);width:16px;background:var(--gold)}
+.hero .in{position:relative;z-index:2}
+.logo img{width:212px}
+.hero .two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);padding-top:clamp(28px,4vw,48px)}
+.txt{padding-bottom:clamp(40px,7vw,96px)}
+.claim{font:clamp(24px,2.6vw,32px)/1.2 Kaushan,cursive;margin-bottom:18px}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.go a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;font-weight:700;text-decoration:none}
+.go a:first-child{background:var(--lime);color:var(--deep)}
+.go a+a{border:1.5px solid #a8c7a5}
+.note{margin-top:22px;font-size:15px;color:#c9dcc8}
+.pic{position:relative;height:clamp(470px,48vw,600px)}
+.pic .phone{position:absolute;right:0;top:0;width:300px}
+.pic .w{position:absolute;left:-10px;bottom:44px;width:270px}
+
+.live{background:var(--lime);color:var(--deep)}
+.live .pts li::before{background:var(--deep)}
+.game{background:#fff}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:48px}
+.strip .phone{width:100%;border-radius:32px}.strip .phone img{border-radius:25px}
+.strip.five{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.tabs{background:var(--dark);color:#fff}
+.tabs figcaption span{color:#c9dcc8}
+.tabs .strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:980px;margin-inline:auto}
+.favs{background:#fff}
+.wid{background:#BFDDA6;color:var(--deep)}
+.wall{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:36px 30px;margin-top:48px;align-items:start}
+.wall .w{width:100%}
+.s5{grid-column:span 5}.s7{grid-column:span 7}.stack{display:grid;gap:34px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px}
+.club{background:#fff}
+.news{background:var(--turf);color:#fff}
+.tab{padding:10px;border-radius:24px;background:#030a05;box-shadow:0 22px 40px -20px rgba(3,14,7,.55)}
+.tab img{border-radius:15px;width:100%}
+.shots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:44px}
+.pad{background:var(--mist)}
+.joy{background:var(--deep);color:#fff}
+.joy figcaption span{color:#c9dcc8}
+.own{background:#fff}
+.more{background:var(--mist)}
+.more dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 44px;margin-top:44px}
+.more dt{font-weight:700;font-size:18px;line-height:1.3;padding-top:14px;border-top:2px solid var(--ink)}
+.more dd{margin-top:6px;color:var(--soft);font-size:16px}
+.priv{background:var(--deep);color:#fff;padding-bottom:36px}
+.priv .two{align-items:start}
+.priv h2{font-size:clamp(24px,2.6vw,32px)}
+.priv p{margin-top:14px;color:#cfdfcd}
+.priv a{color:#fff;text-underline-offset:3px}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid #29452f;font-size:15px;color:#cfdfcd}
+footer p{max-width:68em}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:900px){
+ .two,.hero .two{grid-template-columns:minmax(0,1fr)}
+ .hero .bg{background:linear-gradient(rgba(6,20,11,.6),rgba(6,20,11,.8) 30%,rgba(6,20,11,.35)),url(bilder/stadion.webp) 50% 0/auto 100%}
+ .hero::before{left:52%;top:62%;height:60%}.hero::after{left:calc(52% - 26px);top:62%;height:60%;width:12px}
+ .txt{padding-bottom:0}
+ .pic{height:480px;width:min(100%,430px);margin:auto}
+ .pic .phone{width:min(66%,280px)}.pic .w{left:0;width:min(50%,230px);bottom:30px}
+ .strip,.strip.five,.tabs .strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*max(5vw,18px));padding-inline:max(5vw,18px);scroll-padding-inline:max(5vw,18px);padding-bottom:18px;max-width:none}
+ .strip figure{flex:0 0 min(64vw,270px);scroll-snap-align:start}
+ .s5,.s7{grid-column:span 12}
+ .more dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .flip>:first-child{order:2}
+}
+@media(max-width:600px){
+ body{font-size:16px}
+ .duo{gap:12px}.duo .phone{padding:5px;border-radius:26px}.duo .phone img{border-radius:21px}.duo .phone:last-child{margin-top:30px}
+ .shots,.more dl{grid-template-columns:minmax(0,1fr)}
+ .more dl{gap:24px}
+ .tab{padding:6px;border-radius:16px}.tab img{border-radius:10px}
+ .pair{gap:16px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band hero"><div class="bg"></div><div class="in">
+ <div class="logo"><img src="bilder/logo.webp" width="720" height="125" alt="SoccerLife"></div>
+ <div class="two">
+  <div class="txt">
+   <p class="claim">It's a soccer life.</p>
+   <h1>Dein Verein, live in App und Widget</h1>
+   <p class="lead">SoccerLife ist eine Fußball-App für Android. Sie zeigt 1. und 2. Bundesliga, 3. Liga, DFB-Pokal, Champions League, Europa League, Conference League und die Regionalliga Bayern: Spielstände, Ticker, Aufstellungen und Tabellen.</p>
+   <div class="go"><a href="#live">Funktionen ansehen</a><a href="#widgets">Zu den Widgets</a></div>
+   <p class="note">Ohne Werbung, ohne Anmeldung. Privat entwickelt, nicht im Play Store.</p>
+  </div>
+  <div class="pic"><div class="phone"><img src="bilder/start.webp" width="640" height="1370" alt="Startseite am Spieltag: fünf Spiele laufen, SV Nordhafen führt 2:1, neben dem Stand leuchtet TOR"></div><img src="bilder/w_2x3.webp" width="540" height="360" alt="Einzelspiel-Widget mit dem Stand 2:1 in der 67. Minute" class="w"></div>
+ </div>
+</div></header>
+<main>
+<section class="band live" id="live"><div class="in two">
+ <div>
+  <h2>Am Spieltag steht alles auf einer Seite</h2>
+  <p class="lead">Laufende Spiele oben, dann die nächsten, beendete unten. Links daneben liegt der letzte Spieltag, rechts alles, was noch kommt. Du wischst einfach hin und her.</p>
+  <ul class="pts">
+   <li><b>„TOR“ leuchtet eine Minute lang</b>Genau bei der Mannschaft, die zuletzt getroffen hat. In der App und im Widget.</li>
+   <li><b>Spielminute und Platzverweise</b>Die Minute steht neben dem Spiel, ein rotes Kärtchen hinter dem Vereinsnamen.</li>
+   <li><b>Automatisch aktuell</b>Während der Spiele lädt SoccerLife jede Minute neu. Spielt ein Favorit, geht es auf Wunsch alle 30 Sekunden.</li>
+   <li><b>Du bestimmst, was du siehst</b>Jeden Wettbewerb zeigst du ganz, nur mit deinen Favoriten oder gar nicht. Auch einzelne Vereine lassen sich ausblenden.</li>
+  </ul>
+ </div>
+ <div class="duo"><div class="phone"><img loading="lazy" src="bilder/letzter.webp" width="560" height="1199" alt="Letzter Spieltag mit allen Ergebnissen"></div><div class="phone"><img loading="lazy" src="bilder/kommende.webp" width="560" height="1199" alt="Kommende Spiele, nach Tagen sortiert"></div></div>
+</div></section>
+
+<section class="band game" id="spiel"><div class="in">
+ <h2>Ein Tipp aufs Spiel, und du bist mittendrin</h2>
+ <p class="lead">Die Spielseite lädt während des Spiels alle 30 Sekunden neu. Stadion, Schiedsrichter und Zuschauerzahl stehen gleich oben.</p>
+ <div class="strip" tabindex="0" role="group" aria-label="Bilder der Spielseite">
+  <figure><div class="phone"><img loading="lazy" src="bilder/ticker.webp" width="560" height="1199" alt="Ticker mit Toren, Roter Karte, Wechsel und Videobeweis"></div><figcaption>Ticker<span>Tore mit Vorlage, Karten, Wechsel, Videobeweis und Elfmeterschießen</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/statistik.webp" width="560" height="1199" alt="Statistik mit Balken für Ballbesitz, Torschüsse und Ecken"></div><figcaption>Statistik<span>Ballbesitz, Torschüsse, Ecken, Fouls, Passquote und mehr</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/aufstellung.webp" width="560" height="1199" alt="Beide Startelfs auf dem Spielfeld"></div><figcaption>Aufstellung<span>Beide Teams auf dem Feld. Wer neu in der Startelf ist, bekommt ein „NEU“</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/spieler.webp" width="560" height="1199" alt="Spielerseite mit Toren, Vorlagen und letzten Spielen"></div><figcaption>Spieler<span>Antippen und Saisonwerte, Wettbewerbe und letzte Spiele ansehen</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band tabs" id="tabellen"><div class="in">
+ <h2>Die Tabelle rechnet live mit</h2>
+ <p class="lead">Fällt ein Tor, verschiebt sich die Tabelle. Pfeile zeigen, wer gerade Plätze gewinnt oder verliert. Mit einem Tipp siehst du wieder den offiziellen Stand.</p>
+ <div class="strip" tabindex="0" role="group" aria-label="Bilder der Tabellen">
+  <figure><div class="phone"><img loading="lazy" src="bilder/tabelle.webp" width="560" height="1199" alt="Live-Tabelle mit farbigen Plätzen und Pfeilen"></div><figcaption>Live-Tabelle<span>Farben für Europapokal, Aufstieg, Relegation und Abstieg</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/pokal.webp" width="560" height="1199" alt="Viertelfinale im DFB-Pokal"></div><figcaption>DFB-Pokal<span>Runde für Runde, Sieger gelb, mit Verlängerung und Elfmeterschießen</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/champions.webp" width="560" height="1199" alt="Play-offs der Champions League mit Hinspiel, Rückspiel und Gesamtstand"></div><figcaption>Europapokal<span>Ligaphase und K.-o.-Runde mit Hin, Rück und Gesamt</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band favs" id="favoriten"><div class="in two flip">
+ <div class="duo"><div class="phone"><img loading="lazy" src="bilder/favoriten.webp" width="560" height="1199" alt="Favoriten mit den letzten Ergebnissen und dem nächsten Spiel"></div><div class="phone"><img loading="lazy" src="bilder/favorit.webp" width="560" height="1199" alt="Fenster Neuer Favorit mit Platz, News, Wettbewerben und Torton"></div></div>
+ <div>
+  <h2>Favoriten, so wie du Fan bist</h2>
+  <p class="lead">Wähle so viele Vereine, wie du willst. Einer davon ist dein TOP-Favorit und steht immer ganz oben.</p>
+  <ul class="pts">
+   <li><b>Tor-Fanfare</b>Trifft dein Verein, spielt SoccerLife einen eigenen Torton. Für jeden Favoriten einzeln an oder aus.</li>
+   <li><b>Glocke für ein einzelnes Spiel</b>Ein Tipp auf die Glocke, und du hörst jedes Tor dieser Partie, egal wer trifft.</li>
+   <li><b>Mitteilungen nach Wahl</b>Anpfiff, Endstand und News schaltest du pro Verein ein. Der Stand deines TOP-Favoriten läuft auf Wunsch in der Statusleiste mit.</li>
+   <li><b>Liga ja, Pokal nein?</b>Du legst fest, in welchen Wettbewerben ein Verein als Favorit zählt.</li>
+   <li><b>Einem Spiel folgen</b>Ein spannendes Spiel ohne deinen Verein holst du dir für diesen einen Tag auf die Startseite und ins Widget.</li>
+  </ul>
+ </div>
+</div></section>
+
+<section class="band wid" id="widgets"><div class="in">
+ <h2>Der Spielstand auf dem Startbildschirm</h2>
+ <p class="lead">Zwei Widgets, viele Größen, der Rasen in Dunkel, Mittel oder Hell. Lege so viele an, wie du magst: Jedes Spiele-Widget kann andere Wettbewerbe zeigen.</p>
+ <div class="wall">
+  <figure class="s7"><img loading="lazy" src="bilder/w_breit.webp" width="700" height="792" alt="Breites Spiele-Widget auf hellem Rasen mit vier laufenden Spielen" class="w"><figcaption>Spiele-Widget<span>Heute und die nächsten sieben Tage. Tippe auf ein Spiel oder einen Verein, und die passende Seite geht auf.</span></figcaption></figure>
+  <div class="s5 stack">
+   <figure><img loading="lazy" src="bilder/w_1x4.webp" width="700" height="159" alt="Einzelspiel-Widget als flache Leiste mit Namen" class="w"><figcaption>Einzelspiel als Leiste<span>Immer das Spiel deines TOP-Favoriten</span></figcaption></figure>
+   <div class="pair">
+    <figure><img loading="lazy" src="bilder/w_1x3.webp" width="540" height="168" alt="Kleines Einzelspiel-Widget nur mit Wappen und Stand" class="w"><figcaption>Klein<span>Nur Wappen und Stand</span></figcaption></figure>
+    <figure><img loading="lazy" src="bilder/w_2x3.webp" width="540" height="360" alt="Einzelspiel-Widget mit dem Spiel danach" class="w"><figcaption>Mit Ausblick<span>Darunter das Spiel danach</span></figcaption></figure>
+   </div>
+   <figure><img loading="lazy" src="bilder/w_flach.webp" width="700" height="461" alt="Spiele-Widget auf dunklem Rasen" class="w"><figcaption>Dunkler Rasen<span>Größe und Schrift passt du an</span></figcaption></figure>
+  </div>
+ </div>
+</div></section>
+
+<section class="band club" id="verein"><div class="in">
+ <h2>Alles über deinen Verein</h2>
+ <p class="lead">Tippe irgendwo auf ein Wappen und du landest auf der Vereinsseite.</p>
+ <div class="strip" tabindex="0" role="group" aria-label="Bilder der Vereinsseite">
+  <figure><div class="phone"><img loading="lazy" src="bilder/verein.webp" width="560" height="1199" alt="Nächste und letzte Spiele des Vereins"></div><figcaption>Spiele<span>Aus allen Wettbewerben. Die nächsten fünf trägst du mit einem Tipp in den Kalender ein.</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/kader.webp" width="560" height="1199" alt="Kader mit Spielen, Toren und Vorlagen"></div><figcaption>Kader<span>Alle Spieler mit Einsätzen, Toren und Vorlagen</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/formkurve.webp" width="560" height="1199" alt="Kurve des Tabellenplatzes über die Saison"></div><figcaption>Fieberkurve<span>Der Tabellenplatz nach jedem Spiel, dazu Form, Heim und Auswärts und Zuschauer</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/bilanz.webp" width="560" height="1199" alt="Bilanz gegen jeden Gegner der Liga"></div><figcaption>Bilanz<span>Jedes Duell der Saison, Gegner für Gegner, mit den Punkten daraus</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band news" id="news"><div class="in two">
+ <div>
+  <h2>News lesen, alles finden</h2>
+  <p class="lead">Die Meldungen zu deinen Vereinen stehen gesammelt auf einer Seite. Gibt es heute etwas Neues, leuchtet neben dem Vereinsnamen „NEWS“.</p>
+  <ul class="pts">
+   <li><b>Nur Favoriten oder alles</b>Einzelne Wettbewerbe blendest du mit einem Tipp aus.</li>
+   <li><b>Suche ab zwei Buchstaben</b>Sie findet Vereine, Spiele, Einstellungen und Stellen in der Anleitung, auch ohne Internet.</li>
+   <li><b>Versteht Fußball</b>„BVB“, zwei Vereine für ihr Duell oder ein Datum wie „23.12.“ genügen.</li>
+  </ul>
+ </div>
+ <div class="duo"><div class="phone"><img loading="lazy" src="bilder/news.webp" width="560" height="1199" alt="News der Favoriten"></div><div class="phone"><img loading="lazy" src="bilder/suche.webp" width="560" height="1199" alt="Suche nach Nordhafen mit Treffern"></div></div>
+</div></section>
+
+<section class="band pad" id="tablet"><div class="in">
+ <h2>Auf dem Tablet siehst du zwei Seiten</h2>
+ <p class="lead">Im Querformat bleiben links die Spiele stehen. Rechts öffnet sich, was du antippst. Das klappt auch in Samsung DeX.</p>
+ <div class="shots">
+  <figure><div class="tab"><img loading="lazy" src="bilder/tablet_spiel.webp" width="1280" height="771" alt="Tablet: links die Spiele, rechts der Ticker"></div><figcaption>Spiele und Ticker</figcaption></figure>
+  <figure><div class="tab"><img loading="lazy" src="bilder/tablet_verein.webp" width="1280" height="771" alt="Tablet: links die Spiele, rechts die Statistik des Vereins"></div><figcaption>Spiele und Vereinsseite</figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band joy" id="extras"><div class="in">
+ <h2>Ein bisschen Stadiongefühl gehört dazu</h2>
+ <p class="lead">Ganz ohne Ton, und jede Einblendung lässt sich abschalten.</p>
+ <div class="strip" tabindex="0" role="group" aria-label="Bilder der Einblendungen">
+  <figure><div class="phone"><img loading="lazy" src="bilder/startvideo.webp" width="560" height="1199" alt="Startvideo: Ball auf dem Stadionrasen, darüber It’s a SoccerLife"></div><figcaption>Startvideo<span>Der Ball rollt, die App ist da</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/matchday.webp" width="560" height="1199" alt="Einblendung Matchday mit neun Spielen heute"></div><figcaption>Matchday<span>Beim ersten Öffnen am Spieltag</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/weihnachten.webp" width="560" height="1199" alt="Gruß Schöne Weihnachten mit Schneeflocken"></div><figcaption>Weihnachten<span>Mit Schneeflocken, an Neujahr mit Feuerwerk</span></figcaption></figure>
+  <figure><div class="phone"><img loading="lazy" src="bilder/ostern.webp" width="560" height="1199" alt="Gruß Frohe Ostern mit bunten Eiern"></div><figcaption>Ostern<span>Mit bunten Eiern, an Pfingsten mit Blüten</span></figcaption></figure>
+ </div>
+</div></section>
+
+<section class="band own" id="einstellen"><div class="in two">
+ <div>
+  <h2>Stell es dir ein, wie du willst</h2>
+  <p class="lead">Beim ersten Start führt dich SoccerLife in zehn kurzen Schritten durch die Einrichtung. Jeden davon kannst du überspringen.</p>
+  <ul class="pts">
+   <li><b>Schriftgröße für jede Seite</b>„aA“ oben rechts antippen und von 70 bis 160 Prozent wählen. Handy und Tablet merken sich eigene Werte.</li>
+   <li><b>Untere Leiste frei belegen</b>Mit einer Tabelle, den News, deinem Verein oder einer anderen App.</li>
+   <li><b>Startseite nach Wunsch</b>Alle Spiele, nur deine Favoriten oder nur ein Wettbewerb.</li>
+   <li><b>Sichern und umziehen</b>Deine Einstellungen landen in einer Datei, auf Wunsch automatisch, und sind auf dem nächsten Handy wieder da.</li>
+  </ul>
+ </div>
+ <div class="duo"><div class="phone"><img loading="lazy" src="bilder/wettbewerbe.webp" width="560" height="1199" alt="Auswahl der Wettbewerbe"></div><div class="phone"><img loading="lazy" src="bilder/einst_favoriten.webp" width="560" height="1199" alt="Einstellungen je Favorit"></div></div>
+</div></section>
+
+<section class="band more"><div class="in">
+ <h2>Was sonst noch drinsteckt</h2>
+ <dl>
+  <div><dt>Archiv</dt><dd>Deutsche Meister und Pokalsieger seit 1963/64, deutsche Europapokalsieger und alte Abschlusstabellen.</dd></div>
+  <div><dt>Matchday-Gruß</dt><dd>Morgens um 9 Uhr eine kurze Mitteilung, wenn heute ein Favorit spielt. Nur, wenn du willst.</dd></div>
+  <div><dt>Kurzbefehle</dt><dd>Lange aufs App-Symbol drücken und direkt zu Spielen, Favoriten oder deinem TOP-Verein springen.</dd></div>
+  <div><dt>Hin- und Rückspiel</dt><dd>Beim Rückspiel steht der Gesamtstand groß dabei und läuft live mit.</dd></div>
+  <div><dt>Auch ohne Netz</dt><dd>Der letzte Stand bleibt gespeichert. Ein Ausrufezeichen zeigt dir, wenn er nicht aktuell ist.</dd></div>
+  <div><dt>Schont den Akku</dt><dd>Ohne laufende Spiele lädt die App seltener, zwischen 0 und 6 Uhr gar nicht.</dd></div>
+  <div><dt>Neue Saison</dt><dd>Steigt dein Verein auf oder spielt er europäisch, fragt SoccerLife nach, ob der Favorit dort auch zählt.</dd></div>
+  <div><dt>Ein Spiel in den Kalender</dt><dd>Auf der Spielseite antippen, der Termin ist fertig ausgefüllt.</dd></div>
+  <div><dt>Anleitung in der App</dt><dd>Alle Funktionen erklärt und durchsuchbar, dazu ein kurzer Rundgang.</dd></div>
+ </dl>
+</div></section>
+</main>
+
+<div class="band priv"><div class="in">
+ <div class="two">
+  <section><h2>Kein Konto, keine Werbung</h2>
+   <p>SoccerLife hat keinen eigenen Server und wertet dein Verhalten nicht aus. Favoriten und Einstellungen liegen auf deinem Handy.</p>
+   <p><a href="datenschutz.html">Datenschutzerklärung lesen</a></p></section>
+  <section><h2>Woher die Daten kommen</h2>
+   <p>Spielstände, Aufstellungen und Kader liefern ESPN, OpenLigaDB und TheSportsDB, die Meldungen kommen über Google News. Ticker, Aufstellung und Kader gibt es für Bundesliga, 2. Bundesliga, DFB-Pokal und Europapokal. In der 3. Liga und der Regionalliga Bayern fehlt die Spielminute, in der Regionalliga kommt das Ergebnis nach dem Abpfiff.</p></section>
+ </div>
+ <footer><p>SoccerLife ist eine private App für Android. Es gibt sie nicht im Play Store. Sie steht in keiner Verbindung zu DFL, DFB, UEFA, den Vereinen oder den Datenquellen.</p><p>Alle Vereine, Wappen, Spieler, Ergebnisse und Meldungen auf den Bildern sind erfunden.</p><a href="datenschutz.html">Datenschutz</a></footer>
+</div></div>
+</body>
+</html>
